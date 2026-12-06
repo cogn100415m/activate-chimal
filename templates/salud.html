@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salud y Test | ACTIVATE + CHIMAL</title>
+    <!-- Fuente moderna de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configuración general */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f172a;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('static/imagenes/fondoprin.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Barra Superior (Header) */
+        .titu-prin {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #0f172a;
+            padding: 15px 30px;
+            border-bottom: 4px solid #10b981;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-titulo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .titu-prin img.logo {
+            height: 45px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        .titu-prin h1.titulo-marca {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .titu-prin h1.titulo-marca span {
+            color: #10b981;
+        }
+
+        /* Botón Iniciar Sesión */
+        .btn-ini {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            border: 3px solid #007bff;
+            text-decoration: none;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-ini img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .btn-ini:hover {
+            transform: scale(1.05);
+            border: 4px solid #001eff;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Menú de Navegación */
+        .menu-prin {
+            background-color: #1e293b;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 12px 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-prin a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f8fafc;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-prin a:hover {
+            background-color: #10b981;
+            color: #0f172a;
+        }
+
+        /* Contenedor Principal */
+        .contenedor-principal {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .titulo-deportivo {
+            text-align: center;
+            color: #0f172a;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitulo-lema {
+            text-align: center;
+            color: #059669;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #0f172a;
+            font-size: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            border-left: 5px solid #f97316;
+            padding-left: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #334155;
+        }
+
+        /* Diseño de las tarjetas internas de Salud y Test */
+        .grid-salud {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .tarjeta-herramienta {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .campo-salud {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .campo-salud input,
+        .campo-salud select {
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+
+        .campo-salud input:focus,
+        .campo-salud select:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+
+        .btn-accion {
+            width: 100%;
+            margin-top: 20px;
+            background-color: #10b981;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 15px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-accion:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        .caja-resultado {
+            display: none;
+            background-color: #ecfdf5;
+            border: 1px solid #10b981;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #065f46;
+            font-size: 14px;
+        }
+
+        .btn-inscribir-test {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: #f97316;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-inscribir-test:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        /* Caja y botón para dejar opinión */
+        .caja-opinion {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 20px;
+            border-radius: 8px;
+            color: #334155;
+            font-size: 15px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-opinion {
+            display: inline-block;
+            margin-top: 10px;
+            background-color: #f97316;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-opinion:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        /* --- ESTILOS DEL MODAL (VENTANA EMERGENTE) --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.75);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 360px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-top: 5px solid #10b981;
+        }
+
+        .modal-content h3 {
+            color: #0f172a;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .btn-cerrar {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .btn-cerrar:hover {
+            color: #0f172a;
+        }
+
+        .form-login {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .campo input {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .campo input:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+
+        .btn-enviar {
+            background-color: #10b981;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-enviar:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="titu-prin">
+        <div class="logo-titulo">
+            <img style="height: 90px; width: 90px; margin-right: 100px;" src="static/imagenes/logo.jpg" alt="Logo" class="logo">
+            <h1 class="titulo-marca">ACTIVATE <span>+</span> CHIMAL</h1>
+        </div>
+
+        <!-- Botón que abre el modal -->
+        <a href="#" class="btn-ini" onclick="abrirModal(event)">
+            <img src="static/imagenes/usuario.jpg" alt="usuario">
+        </a>
+    </header>
+
+    <!-- Menú de navegación -->
+    <nav class="menu-prin">
+        <a href="/">Inicio</a>
+        <a href="/ubicacion">Ubicación</a>
+        <a href="/horarios">Horarios</a>
+        <a href="/dis_tall">Disciplinas y Talleres</a>
+        <a href="/torn_comp">Torneos y Competiciones</a>
+        <a href="/salud">Salud y Test</a>
+    </nav>
+
+    <!-- Ventana emergente (Modal) -->
+    <div id="modalLogin" class="modal-overlay">
+        <div class="modal-content">
+            <span class="btn-cerrar" onclick="cerrarModal()">&times;</span>
+            <h3>Iniciar Sesión</h3>
+            
+            <form action="/login" method="POST" class="form-login">
+                <div class="campo">
+                    <label for="usuario">Usuario o Correo:</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="Tu usuario" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-enviar">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="contenedor-principal">
+        <h1 class="titulo-deportivo">Salud y Test Deportivo</h1>
+        <p class="subtitulo-lema">Evalúa tu condición física y descubre tu disciplina ideal</p>
+
+        <div class="grid-salud">
+            <!-- CALCULADORA DE IMC E HIDRATACIÓN -->
+            <section class="tarjeta-herramienta">
+                <h2>Calculadora de IMC</h2>
+                <p>Escribe tus datos para conocer tu estado físico e hidratación diaria.</p>
+
+                <div class="campo-salud">
+                    <label for="peso">Peso (kg):</label>
+                    <input type="text" id="peso" placeholder="Ej. 65">
+                </div>
+
+                <div class="campo-salud">
+                    <label for="estatura">Estatura (cm):</label>
+                    <input type="text" id="estatura" placeholder="Ej. 170">
+                </div>
+
+                <button type="button" class="btn-accion" onclick="calcularSalud()">Calcular Indicadores</button>
+
+                <div id="resultadoSalud" class="caja-resultado"></div>
+            </section>
+
+            <!-- RECOMENDADOR DE LOS 11 DEPORTES -->
+            <section class="tarjeta-herramienta">
+                <h2>¿Qué deporte va contigo?</h2>
+                <p>Responde estas 3 preguntas y te recomendamos una de nuestras 11 disciplinas.</p>
+
+                <div class="campo-salud">
+                    <label for="categoria">1. ¿Qué tipo de disciplina prefieres?</label>
+                    <select id="categoria">
+                        <option value="equipo">Deportes en equipo y balón</option>
+                        <option value="combate">Artes marciales y combate</option>
+                        <option value="individual">Resistencia individual (agua o pista)</option>
+                    </select>
+                </div>
+
+                <div class="campo-salud">
+                    <label for="estilo">2. ¿Qué estilo prefieres al entrenar?</label>
+                    <select id="estilo">
+                        <option value="velocidad">Velocidad, explosividad y agilidad</option>
+                        <option value="tecnica">Técnica, precisión y estrategia</option>
+                        <option value="fuerza">Fuerza, potencia y resistencia física</option>
+                    </select>
+                </div>
+
+                <div class="campo-salud">
+                    <label for="preferencia">3. ¿Cómo te sientes más cómodo?</label>
+                    <select id="preferencia">
+                        <option value="opcionA">Uso de manos / tren superior / agua</option>
+                        <option value="opcionB">Uso de piernas / desplazamientos / pista</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-accion" onclick="recomendarDeporte()">Descubrir mi Deporte</button>
+
+                <div id="resultadoDeporte" class="caja-resultado"></div>
+            </section>
+        </div>
+
+        <div class="caja-opinion">
+            <strong>💬 ¿Tienes alguna sugerencia o comentario sobre el deportivo?</strong><br>
+            Tu opinión nos ayuda a mejorar:<br>
+            <a href="/opinion" class="btn-opinion">Deja tu opinión</a>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>Actívate + Chimal</p>
+        <img style="height: 100px; width: 100px; border-radius: 8px; margin-top: 10px;" src="static/imagenes/logo_emp.jpg" alt="Diamont Company"> 
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function abrirModal(event) {
+            event.preventDefault();
+            document.getElementById('modalLogin').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalLogin').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalLogin');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function calcularSalud() {
+            const pesoTexto = document.getElementById("peso").value.replace(",", ".");
+            const estaturaTexto = document.getElementById("estatura").value.replace(",", ".");
+            const peso = parseFloat(pesoTexto);
+            const estaturaCm = parseFloat(estaturaTexto);
+            const caja = document.getElementById("resultadoSalud");
+
+            if (isNaN(peso) || isNaN(estaturaCm) || peso <= 0 || estaturaCm <= 0) {
+                alert("Por favor escribe un peso y estatura válidos (por ejemplo: 65 y 170).");
+                return;
+            }
+
+            const estaturaM = estaturaCm / 100;
+            const imc = (peso / (estaturaM * estaturaM)).toFixed(1);
+            const aguaLitros = (peso * 0.035).toFixed(1);
+
+            let categoria = "";
+            if (imc < 18.5) categoria = "Bajo peso";
+            else if (imc < 25) categoria = "Peso saludable";
+            else if (imc < 30) categoria = "Sobrepeso";
+            else categoria = "Obesidad";
+
+            caja.style.display = "block";
+            caja.innerHTML = `
+                <strong>Tu IMC es: ${imc}</strong> (${categoria})<br><br>
+                💧 <strong>Hidratación sugerida:</strong> Toma aproximadamente <strong>${aguaLitros} litros</strong> de agua al día.
+            `;
+        }
+
+        function recomendarDeporte() {
+            const categoria = document.getElementById("categoria").value;
+            const estilo = document.getElementById("estilo").value;
+            const preferencia = document.getElementById("preferencia").value;
+            const caja = document.getElementById("resultadoDeporte");
+
+            let deporte = "";
+            let motivo = "";
+
+            if (categoria === "individual") {
+                if (preferencia === "opcionA") {
+                    deporte = "Natación";
+                    motivo = "Ideal para trabajar todo el cuerpo en el agua sin impacto articular.";
+                } else {
+                    deporte = "Atletismo";
+                    motivo = "Perfecto para desarrollar velocidad, resistencia y disciplina en pista.";
+                }
+            } else if (categoria === "equipo") {
+                if (estilo === "velocidad") {
+                    deporte = "Tocho Bandera";
+                    motivo = "Deporte dinámico de mucha velocidad, pases estratégicos y agilidad.";
+                } else if (estilo === "tecnica" && preferencia === "opcionA") {
+                    deporte = "Voleibol";
+                    motivo = "Requiere coordinación, reflejos rápidos y trabajo en equipo.";
+                } else if (preferencia === "opcionA") {
+                    deporte = "Básquetbol";
+                    motivo = "Excelente para mejorar coordinación mano-ojo, salto y juego colectivo.";
+                } else {
+                    deporte = "Fútbol";
+                    motivo = "Ideal para potenciar tu condición física, control y trabajo colectivo.";
+                }
+            } else if (categoria === "combate") {
+                if (estilo === "velocidad" && preferencia === "opcionA") {
+                    deporte = "Box";
+                    motivo = "Desarrolla reflejos explosivos, fuerza y condición física de alto nivel.";
+                } else if (estilo === "velocidad" && preferencia === "opcionB") {
+                    deporte = "Taekwondo";
+                    motivo = "Destaca por la velocidad, flexibilidad y potencia en técnicas de pateo.";
+                } else if (estilo === "tecnica") {
+                    deporte = "Wushu o Karate";
+                    motivo = "Artes marciales ideales para perfeccionar postura, concentración y precisión.";
+                } else {
+                    deporte = "Lima Lama";
+                    motivo = "Arte marcial completo enfocado en defensa personal, potencia y fluidez.";
+                }
+            }
+
+            caja.style.display = "block";
+            caja.innerHTML = `
+                🏅 <strong>Deporte recomendado: ${deporte}</strong><br><br>
+                ${motivo}<br>
+                <a href="/inscribir" class="btn-inscribir-test">¡Inscribirme a ${deporte}!</a>
+            `;
+        }
+    </script>
+
+</body>
+</html>
