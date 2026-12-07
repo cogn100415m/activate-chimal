@@ -58,7 +58,7 @@ cursor.close()
 conexion.close()
 
 
-# --- PÁGINAS PÚBLICAS ---
+#  PÁGINAS PÚBLICAS 
 
 @app.route("/", methods=["GET"])
 def index():
@@ -105,7 +105,7 @@ def torneos():
     return render_template("torn_comp.html", torneos=lista_torneos)
 
 
-# --- INSCRIPCIONES ---
+#  INSCRIPCIONES 
 
 @app.route("/inscribir", methods=["GET"])
 @app.route("/inscripcion", methods=["GET"])
@@ -144,7 +144,7 @@ def guardar_inscripcion():
     return redirect(url_for("mostrar_inscripcion", mensaje="Inscripción guardada correctamente."))
 
 
-# --- OPINIONES ---
+#  OPINIONES 
 
 @app.route("/opinion", methods=["GET"])
 def mostrar_opinion():
@@ -177,7 +177,7 @@ def guardar_opinion():
     return redirect(url_for("mostrar_opinion"))
 
 
-# --- INICIO Y CIERRE DE SESIÓN ---
+#  INICIO Y CIERRE DE SESIÓN 
 
 @app.route("/login", methods=["POST"])
 def login():
@@ -195,7 +195,7 @@ def logout():
     return redirect(url_for("index"))
 
 
-# --- PANEL DE ADMINISTRADOR ---
+
 
 @app.route("/admin", methods=["GET"])
 def admin():
@@ -307,7 +307,7 @@ def eliminar_opinion(id):
     conexion.close()
     return redirect(url_for("admin"))
 
-# ejecutar aplicacion
+
 if __name__ == "__main__":
 
     app.run(debug=True)

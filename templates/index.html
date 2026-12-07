@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ACTIVATE + CHIMAL | Deportivo Tepalcates</title>
-    <!-- Fuente moderna de Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
-
     <style>
         /* Configuración general */
         * {
@@ -357,20 +354,20 @@
 </head>
 <body>
 
-    <!-- Encabezado -->
+    <! -- Encabezado -->
     <header class="titu-prin">
         <div class="logo-titulo">
             <img style="height: 90px; width: 90px; margin-right: 100px;" src="static/imagenes/logo.jpg" alt="Logo" class="logo">
             <h1 class="titulo-marca">ACTIVATE <span>+</span> CHIMAL</h1>
         </div>
 
-        <!-- Botón que abre el modal -->
+        <! --Botón que abre el modal -->
         <a href="#" class="btn-ini" onclick="abrirModal(event)">
             <img src="static/imagenes/usuario.jpg" alt="usuario">
         </a>
     </header>
 
-    <!-- Menú de navegación -->
+    <! -- Menú de navegación -->
     <nav class="menu-prin">
         <a href="/ubicacion">Ubicación</a>
         <a href="/horarios">Horarios</a>
@@ -379,7 +376,7 @@
         <a href="/salud">Salud y Test</a>
     </nav>
 
-    <!-- Ventana emergente (Modal) -->
+    
     <div id="modalLogin" class="modal-overlay">
         <div class="modal-content">
             <span class="btn-cerrar" onclick="cerrarModal()">&times;</span>
@@ -400,16 +397,16 @@
             </form>
         </div>
     </div>
-    <!-- Contenido Principal -->
+    <! -- Contenido Principal -- >
     <main class="contenedor-principal">
-        <!-- Botón para alternar idioma -->
+        #Botón para alternar idioma
         <div class="barra-traducir">
             <button type="button" id="btnTraducir" class="btn-traducir" onclick="cambiarIdioma()">
                 🌐 Traducir a Inglés
             </button>
         </div>
 
-        <!-- VERSIÓN EN ESPAÑOL (VISIBLE POR DEFECTO) -->
+        < !--VERSIÓN EN ESPAÑOL -->
         <div id="contenido-es">
             <h1 class="titulo-deportivo">Deportivo Tepalcates</h1>
             <p class="subtitulo-lema">¡En Tepalcates nos activamos por un futuro libre de adicciones!</p>
@@ -463,7 +460,7 @@
             </div>
         </div>
 
-        <!-- VERSIÓN EN INGLÉS (OCULTA AL INICIO) -->
+        <!-- Version en ingles -->
         <div id="contenido-en" style="display: none;">
             <h1 class="titulo-deportivo">Deportivo Tepalcates</h1>
             <p class="subtitulo-lema">At Tepalcates, we get active for an addiction-free future!</p>
@@ -518,13 +515,13 @@
         </div>
     </main>
 
-    <!-- Pie de página -->
+    <! --Pie de página -->
     <footer>
         <p>Actívate + Chimal</p>
         <img style="height: 100px; width: 100px; border-radius: 8px; margin-top: 10px;" src="static/imagenes/logo_emp.jpg" alt="Diamont Company"> 
     </footer>
 
-    <!-- Scripts -->
+    
     <script>
         function abrirModal(event) {
             event.preventDefault();

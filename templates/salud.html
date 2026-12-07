@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Salud y Test | ACTIVATE + CHIMAL</title>
-    <!-- Fuente moderna de Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
-
     <style>
         /* Configuración general */
         * {
@@ -376,20 +373,20 @@
 </head>
 <body>
 
-    <!-- Encabezado -->
+    <! -- Encabezado-->
     <header class="titu-prin">
         <div class="logo-titulo">
             <img style="height: 90px; width: 90px; margin-right: 100px;" src="static/imagenes/logo.jpg" alt="Logo" class="logo">
             <h1 class="titulo-marca">ACTIVATE <span>+</span> CHIMAL</h1>
         </div>
 
-        <!-- Botón que abre el modal -->
+    <! --Botón que abre el modal -->
         <a href="#" class="btn-ini" onclick="abrirModal(event)">
             <img src="static/imagenes/usuario.jpg" alt="usuario">
         </a>
     </header>
 
-    <!-- Menú de navegación -->
+    <! -- Menú de navegación -->
     <nav class="menu-prin">
         <a href="/">Inicio</a>
         <a href="/ubicacion">Ubicación</a>
@@ -399,7 +396,7 @@
         <a href="/salud">Salud y Test</a>
     </nav>
 
-    <!-- Ventana emergente (Modal) -->
+    <! --Ventana emergente (Modal) -->
     <div id="modalLogin" class="modal-overlay">
         <div class="modal-content">
             <span class="btn-cerrar" onclick="cerrarModal()">&times;</span>
@@ -421,13 +418,13 @@
         </div>
     </div>
 
-    <!-- Contenido Principal -->
+    <! -- Contenido Principal -->
     <main class="contenedor-principal">
         <h1 class="titulo-deportivo">Salud y Test Deportivo</h1>
         <p class="subtitulo-lema">Evalúa tu condición física y descubre tu disciplina ideal</p>
 
         <div class="grid-salud">
-            <!-- CALCULADORA DE IMC E HIDRATACIÓN -->
+            #CALCULADORA DE IMC E HIDRATACIÓN 
             <section class="tarjeta-herramienta">
                 <h2>Calculadora de IMC</h2>
                 <p>Escribe tus datos para conocer tu estado físico e hidratación diaria.</p>
@@ -447,7 +444,7 @@
                 <div id="resultadoSalud" class="caja-resultado"></div>
             </section>
 
-            <!-- RECOMENDADOR DE LOS 11 DEPORTES -->
+            <! -- RECOMENDADOR DE LOS 11 DEPORTES -->
             <section class="tarjeta-herramienta">
                 <h2>¿Qué deporte va contigo?</h2>
                 <p>Responde estas 3 preguntas y te recomendamos una de nuestras 11 disciplinas.</p>
@@ -491,13 +488,13 @@
         </div>
     </main>
 
-    <!-- Pie de página -->
+    <! --Pie de página -->
     <footer>
         <p>Actívate + Chimal</p>
         <img style="height: 100px; width: 100px; border-radius: 8px; margin-top: 10px;" src="static/imagenes/logo_emp.jpg" alt="Diamont Company"> 
     </footer>
 
-    <!-- Scripts -->
+    
     <script>
         function abrirModal(event) {
             event.preventDefault();
