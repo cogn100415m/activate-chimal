@@ -307,7 +307,7 @@ def eliminar_opinion(id):
     conexion.close()
     return redirect(url_for("admin"))
 
-
+# ejecutar la aplicacion
 if __name__ == "__main__":
 
     app.run(debug=True)
